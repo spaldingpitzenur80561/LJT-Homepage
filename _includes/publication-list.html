@@ -1,0 +1,12 @@
+{% assign sorted_publications = site.publications | sort: "year" | reverse %}
+
+<ul class="publications">
+  {% for publication in sorted_publications %}
+    <li>
+      <strong>{{ publication.title }}</strong><br />
+      {% assign authored = publication.authors | replace: "Junteng Liu", "<strong>Junteng Liu</strong>" %}
+      {{ authored }}<br />
+      <em>{{ publication.venue }}</em>, {{ publication.year }}{% if publication.code %} · GitHub code repository: {{ publication.code }}{% elsif publication.has_code %} · GitHub code repository{% endif %}
+    </li>
+  {% endfor %}
+</ul>
